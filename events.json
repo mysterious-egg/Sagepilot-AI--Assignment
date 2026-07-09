@@ -1,0 +1,57 @@
+[
+  {
+    "id": "evt_001",
+    "type": "payment_confirmed",
+    "orderId": "ord_101",
+    "occurredAt": "2026-07-10T08:00:00Z"
+  },
+  {
+    "id": "evt_002",
+    "type": "shipment_created",
+    "orderId": "ord_101",
+    "occurredAt": "2026-07-10T09:30:00Z"
+  },
+  {
+    "id": "evt_003",
+    "type": "shipment_delayed",
+    "orderId": "ord_101",
+    "occurredAt": "2026-07-10T14:00:00Z"
+  },
+  {
+    "id": "evt_004",
+    "type": "customer_message_received",
+    "orderId": "ord_101",
+    "occurredAt": "2026-07-10T15:00:00Z"
+  },
+  {
+    "id": "evt_005",
+    "type": "refund_requested",
+    "orderId": "ord_101",
+    "occurredAt": "2026-07-10T15:10:00Z"
+  },
+  {
+    "id": "evt_006",
+    "type": "refund_resolved",
+    "orderId": "ord_101",
+    "occurredAt": "2026-07-10T16:00:00Z"
+  },
+  {
+    "id": "evt_007",
+    "type": "no_update_for_n_hours",
+    "orderId": "ord_101",
+    "hours": 24,
+    "occurredAt": "2026-07-11T08:00:00Z"
+  },
+  {
+    "id": "evt_008",
+    "type": "delivered",
+    "orderId": "ord_101",
+    "occurredAt": "2026-07-11T12:00:00Z"
+  },
+  {
+    "id": "evt_009",
+    "type": "payment_failed",
+    "orderId": "ord_102",
+    "occurredAt": "2026-07-11T13:00:00Z"
+  }
+]
