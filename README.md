@@ -45,73 +45,82 @@ node src/index.js
 ## Sample Output
 
 ```
-Loaded 9 event(s):
+PS C:\Users\maja0\OneDrive\Desktop\Sagepilot AI> node src/index.js                                                     
+Loaded 10 event(s):
   [evt_001] payment_confirmed @ 2026-07-10T08:00:00Z
   [evt_002] shipment_created @ 2026-07-10T09:30:00Z
   [evt_003] shipment_delayed @ 2026-07-10T14:00:00Z
   [evt_004] customer_message_received @ 2026-07-10T15:00:00Z
-  [evt_005] refund_requested @ 2026-07-10T15:10:00Z
-  [evt_006] refund_resolved @ 2026-07-10T16:00:00Z
-  [evt_007] no_update_for_n_hours @ 2026-07-11T08:00:00Z
-  [evt_008] delivered @ 2026-07-11T12:00:00Z
-  [evt_009] payment_failed @ 2026-07-11T13:00:00Z
+  [evt_005] customer_message_received @ 2026-07-10T15:05:00Z
+  [evt_006] refund_requested @ 2026-07-10T15:10:00Z
+  [evt_007] refund_resolved @ 2026-07-10T16:00:00Z
+  [evt_008] no_update_for_n_hours @ 2026-07-11T08:00:00Z
+  [evt_009] delivered @ 2026-07-11T12:00:00Z
+  [evt_010] payment_failed @ 2026-07-11T13:00:00Z
 
 Starting workflow loop...
 Scheduled wake-up interval: 200ms
 
-[evt_001] WAKE_NOW — type: "payment_confirmed" | orderId: ord_101
-  → [messageCustomer] Customer notified for order ord_101: "Your payment was confirmed..."
-
-[evt_002] WAKE_NOW — type: "shipment_created" | orderId: ord_101
-  → [messageCustomer] Customer notified for order ord_101: "Your order has been shipped..."
+[evt_001] STAY_ASLEEP — type: "payment_confirmed"
+[evt_002] STAY_ASLEEP — type: "shipment_created"
 
 [evt_003] WAKE_NOW — type: "shipment_delayed" | orderId: ord_101
-  → [messageLogisticsTeam] Logistics team notified for order ord_101: "Shipment is delayed..."
+  → [messageCustomer] Customer notified for order ord_101: "Your shipment is delayed. We apologise for the inconvenience."
 
 [evt_004] WAKE_NOW — type: "customer_message_received" | orderId: ord_101
-  → [markForReview] Order ord_101 marked for review — reason: "Unread customer message..."
+  → [markForReview] Order ord_101 marked for review — reason: "Unread customer message requires agent attention."
+[scheduled-wake-1] Periodic wake-up @ 2026-07-09T23:58:34.693Z
 
-[scheduled-wake-1] Periodic wake-up @ 2026-07-09T23:08:46.126Z
+[evt_005] WAKE_NOW — type: "customer_message_received" | orderId: ord_101
+  → [escalate] Order ord_101 escalated — reason: "Customer messaging repeatedly while shipment is delayed."
 
-[evt_005] WAKE_NOW — type: "refund_requested" | orderId: ord_101
+[evt_006] WAKE_NOW — type: "refund_requested" | orderId: ord_101
   → [escalate] Order ord_101 escalated — reason: "Customer requested a refund."
 
-[evt_006] WAKE_NOW — type: "refund_resolved" | orderId: ord_101
+[evt_007] WAKE_NOW — type: "refund_resolved" | orderId: ord_101
   → [createInternalNote] Internal note for order ord_101: "Refund resolved. Workflow will stop."
 
 ══════════════════════════════════════════
   FINAL WORKFLOW REPORT
 ══════════════════════════════════════════
 
+── Order State ───────────────────────────
+  paymentStatus  : confirmed
+  shipmentStatus : delayed
+  refundStatus   : resolved
+  customerNotified: true
+  escalationCount : 2
+  lastWakeTime   : 2026-07-09T23:58:34.817Z
+
 ── Activity Log ──────────────────────────
-  [2026-07-09T23:08:45.873Z] messageCustomer: Customer notified for order ord_101: "..."
-  [2026-07-09T23:08:46.064Z] markForReview: Order ord_101 marked for review — reason: "..."
-  [2026-07-09T23:08:46.127Z] escalate: Order ord_101 escalated — reason: "..."
-  [2026-07-09T23:08:46.220Z] createInternalNote: Internal note for order ord_101: "..."
+  [2026-07-09T23:58:34.571Z] messageCustomer: Customer notified for order ord_101: "Your shipment is delayed. We apologise for the inconvenience."
+  [2026-07-09T23:58:34.631Z] markForReview: Order ord_101 marked for review — reason: "Unread customer message requires agent attention."
+  [2026-07-09T23:58:34.694Z] escalate: Order ord_101 escalated — reason: "Customer messaging repeatedly while shipment is delayed."
+  [2026-07-09T23:58:34.756Z] escalate: Order ord_101 escalated — reason: "Customer requested a refund."
+  [2026-07-09T23:58:34.818Z] createInternalNote: Internal note for order ord_101: "Refund resolved. Workflow will stop."
 
 ── Memory Summary ────────────────────────
-  Summary of earlier events: 2026-07-10T08:00:00Z payment_confirmed (ord_101);
-  2026-07-10T09:30:00Z shipment_created (ord_101); ...
+  Summary of earlier events: 2026-07-10T14:00:00Z shipment_delayed (ord_101); 2026-07-10T15:00:00Z customer_message_received (ord_101); 2026-07-10T15:05:00Z customer_message_received (ord_101); 2026-07-10T15:10:00Z refund_requested (ord_101)
 
 ── Timeline ──────────────────────────────
-  2026-07-10T08:00:00Z  payment_confirmed          (ord_101)
-  2026-07-10T09:30:00Z  shipment_created           (ord_101)
-  2026-07-10T14:00:00Z  shipment_delayed           (ord_101)
+  2026-07-10T14:00:00Z  shipment_delayed  (ord_101)
   2026-07-10T15:00:00Z  customer_message_received  (ord_101)
-  2026-07-10T15:10:00Z  refund_requested           (ord_101)
-  2026-07-10T16:00:00Z  refund_resolved            (ord_101)
+  2026-07-10T15:05:00Z  customer_message_received  (ord_101)
+  2026-07-10T15:10:00Z  refund_requested  (ord_101)
+  2026-07-10T16:00:00Z  refund_resolved  (ord_101)
 
 ── Learnings ─────────────────────────────
   • Delayed shipments frequently lead to refund requests.
   • Customer contact often precedes refund escalation.
 
 ── Stats ─────────────────────────────────
-  Processed         : 6 event(s)
-  Skipped           : 0 event(s)
+  Processed        : 5 event(s)
+  Skipped          : 2 event(s)
   Scheduled wake-ups: 1
-  Activities logged : 6
+  Activities logged : 5
   Termination reason: refund_resolved
 ══════════════════════════════════════════
+
 ```
 
 ---
@@ -175,6 +184,3 @@ The workflow remains the source of truth. The LLM only recommends actions or gen
 
 ---
 
-## License
-
-MIT
